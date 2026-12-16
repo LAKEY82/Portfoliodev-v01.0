@@ -1,5 +1,6 @@
 import { ArrowSwap, Button } from "@/components/ui/Button";
 import { RevealImage } from "@/components/motion/RevealImage";
+import { OutlineLogo } from "@/components/ui/OutlineLogo";
 import { RevealText } from "@/components/motion/RevealText";
 import { Reveal } from "@/components/motion/Reveal";
 import type { Project } from "@/data/portfolio";
@@ -54,6 +55,12 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
             <RevealText as="h3" className="type-display mb-6 text-title lg:mb-0 lg:text-[clamp(3rem,5.6vw,6.5rem)]" start="top 90%">
               {project.title}
             </RevealText>
+            {/* Takes only the space left between title and text (absolute, so it never pushes the buttons out). */}
+            {project.logo && (
+              <div className="relative my-6 hidden min-h-0 flex-1 text-muted lg:block">
+                <OutlineLogo logo={project.logo} className="absolute inset-y-0 my-auto h-full max-h-44 w-full max-w-[20rem]" />
+              </div>
+            )}
             <Reveal y={20}>
               <p className="mb-6 max-w-[44ch] text-[0.95rem] font-[350] leading-relaxed text-muted">{project.description}</p>
               <p className="mb-8 font-mono text-xs uppercase tracking-[0.06em] text-muted lg:hidden">

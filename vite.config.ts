@@ -45,6 +45,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, "index.html"),
         hirelane: path.resolve(__dirname, "work/hirelane.html"),
+        lexitaAi: path.resolve(__dirname, "work/lexita-ai.html"),
         barista: path.resolve(__dirname, "work/barista.html"),
         bingChun: path.resolve(__dirname, "work/bing-chun.html"),
         pdfSwami: path.resolve(__dirname, "work/pdf-swami.html"),

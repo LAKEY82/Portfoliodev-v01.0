@@ -11,6 +11,9 @@ import hirelaneCoverSmall from "@/assets/Images/web/hirelane-800.webp";
 import hirelaneLogin from "@/assets/Images/web/hirelane-login.webp";
 import hirelaneLoginMobile from "@/assets/Images/web/hirelane-login-mobile.webp";
 
+import lexitaCover from "@/assets/Images/web/lexita-showcase.webp";
+import lexitaCoverSmall from "@/assets/Images/web/lexita-showcase-800.webp";
+
 import baristaCover from "@/assets/Images/web/barista-showcase.webp";
 import baristaCoverSmall from "@/assets/Images/web/barista-showcase-800.webp";
 import baristaOldHero from "@/assets/Images/case/barista-old-hero.webp";
@@ -51,7 +54,7 @@ export type CaseBlock =
       pairs: { layout: "wide" | "phone" | "page"; before: CaseImage; after: CaseImage; caption: string }[];
       table?: { rows: { label: string; before: string; after: string }[]; note?: string };
     }
-  | { kind: "screens"; label: string; title: string; aside?: string; wide: CaseImage; phone?: CaseImage; caption?: string; features?: Item[] }
+  | { kind: "screens"; label: string; title: string; aside?: string; wide?: CaseImage; phone?: CaseImage; caption?: string; features?: Item[] }
   | { kind: "decisions"; label: string; title: string; items: Item[] }
   | { kind: "build"; label: string; title: string; body: string; points: Item[]; stack: string[] }
   | { kind: "outcomes"; label: string; title: string; beforeLabel: string; afterLabel: string; rows: { before: string; after: string }[] };
@@ -67,7 +70,8 @@ export type CaseStudy = {
   tagline: string;
   intro: string;
   facts: { label: string; value: string }[];
-  live: { url: string; label: string };
+  /** Omit when the project has no public link. */
+  live?: { url: string; label: string };
   cover: CaseImage;
   /**
    * Per-study colour: `ink` for accent text (separate values keep contrast on dark and light
@@ -208,6 +212,136 @@ const hirelane: CaseStudy = {
     },
   ],
   closing: { kicker: "See it in action", title: "Try HireLane live" },
+};
+
+// ================================================================== LexitaAI
+// Source: the Lexita backend and frontend code, read in December 2026.
+const lexitaAi: CaseStudy = {
+  slug: "lexita-ai",
+  path: "/work/lexita-ai",
+  name: "LexitaAI",
+  accentFrom: 6,
+  category: "AI Web Application",
+  year: "2026",
+  tagline: "Contract analysis that shows its evidence.",
+  intro:
+    "LexitaAI reads a contract and reports what matters to the party you represent: the risks, the clauses that contradict each other, and the obligations and deadlines you are signing up to. Each finding is backed by a quote, and the software checks that quote against the original document.",
+  facts: [
+    { label: "Role", value: "Design & full-stack development" },
+    { label: "Type", value: "AI web application" },
+    { label: "Stack", value: "Next.js · FastAPI · MongoDB" },
+    { label: "Status", value: "MVP, not yet public" },
+    { label: "Year", value: "2026" },
+  ],
+  cover: {
+    src: lexitaCover,
+    srcSet: `${lexitaCoverSmall} 800w, ${lexitaCover} 1600w`,
+    alt: "Lexita on a laptop: a contract report scoring overall risk as High, with 4 risks, 6 conflicting clauses and 97% of quotes verified, open on an intellectual property ownership conflict",
+    width: 1600,
+    height: 900,
+  },
+  // Orange from the Lexita logo.
+  theme: { inkDark: "#f97f3b", inkLight: "#a8420d", fill: "#e8620f", onFill: "#1a0a04", glow: "rgb(232 98 15 / 0.35)" },
+  blocks: [
+    {
+      kind: "text",
+      label: "The problem",
+      title: "The costly clause is rarely on page one",
+      body: [
+        "A services agreement can run to dozens of pages. Payment terms sit in one section, the exceptions to them in another, and a deadline may only start when some other event happens. Reading it properly takes hours, and a contradiction between two distant clauses is easy to miss.",
+        "Pasting the contract into a chatbot is quicker, but it creates a new problem. The answer sounds confident whether or not the clause it quotes exists.",
+      ],
+      pull: "A contract summary is only useful if you can check where it came from.",
+      cards: [
+        { title: "Scattered terms", text: "Related clauses sit many pages apart." },
+        { title: "Hidden conflicts", text: "Two clauses can each look fine and still contradict each other." },
+        { title: "Unchecked AI", text: "A model can misquote a contract, or invent a clause." },
+      ],
+    },
+    {
+      kind: "text",
+      label: "The approach",
+      title: "Let AI read, let code check",
+      body: [
+        "LexitaAI gives the language model the job it is good at, which is reading and interpreting legal text. Anything that can be checked or calculated is handled by ordinary code.",
+        "Every analysis also starts with a question: which party do you represent? The same clause can protect one side and expose the other, so risks are assessed from your side of the agreement.",
+      ],
+      list: [
+        { title: "Quotes are verified", text: "Code searches for each quote in the extracted contract text, at the location the AI gave for it." },
+        { title: "Scores are calculated", text: "The AI rates likelihood and impact from 1 to 5. Code multiplies them and sets the risk level." },
+        { title: "Doubt is shown", text: "Unverified quotes and unresolved conflicts stay in the report, clearly labelled, for a person to review." },
+      ],
+    },
+    {
+      kind: "steps",
+      label: "How it works",
+      title: "From upload to evidence",
+      aside: "Contract → findings → proof",
+      steps: [
+        { title: "Upload", text: "Add a PDF or DOCX of up to 15 MB. Lexita extracts the text and keeps track of where each part came from." },
+        { title: "Read", text: "The contract is split into sections, and AI reads each one for terms, facts and risks.", highlight: "AI" },
+        { title: "Compare", text: "Findings from different sections are compared to catch clauses that contradict each other.", highlight: "AI" },
+        { title: "Verify", text: "Code checks every quote against the contract, then calculates the risk scores." },
+        { title: "Track", text: "Obligations and deadlines are extracted into lists the user can follow up on." },
+      ],
+    },
+    {
+      kind: "screens",
+      label: "The product",
+      title: "One report, five ways in",
+      aside: "Overview · Risks · Conflicts · Obligations · Evidence",
+      caption: "Each report has five tabs. Dashboard, risk, obligation and deadline pages then bring the findings from every contract together.",
+      features: [
+        { title: "Overview", text: "A plain-language summary with the parties, key dates, governing law, main responsibilities and anything the contract leaves unstated." },
+        { title: "Risks", text: "Each risk has a score, the reason it matters, its possible consequences and the clause behind it." },
+        { title: "Conflicts", text: "Contradicting clauses are set out together. In the report pictured above, one clause gives custom software to the customer and another keeps it with the provider." },
+        { title: "Obligations", text: "Who must do what, and when. Each item can be marked pending, completed, overdue or waived." },
+        { title: "Evidence", text: "The quotes behind the findings, with a label showing whether each one was found in the contract." },
+        { title: "Deadlines", text: "Due dates from all analysed contracts in one place, including those that depend on a triggering event." },
+      ],
+    },
+    {
+      kind: "decisions",
+      label: "Design decisions",
+      title: "Five decisions behind the product",
+      items: [
+        { title: "Say how well a quote matched", text: "A quote can be an exact match, a match with minor wording differences, in a different location, in several places, or missing. The report says which, because each one calls for a different amount of care." },
+        { title: "Never average away a serious risk", text: "The overall rating follows the highest-scoring risk. Ten minor issues cannot hide one critical clause." },
+        { title: "Fail rather than leave gaps", text: "If any section still can't be analysed after retries, the analysis stops and names the stage that failed. A report with a missing section could look complete when it isn't." },
+        { title: "Make the wait understandable", text: "Analysis runs in the background through seven named stages, such as “Verifying every quote”. Users can leave the page and come back." },
+        { title: "Admit what it can't read", text: "Scanned PDFs without selectable text are flagged as needing OCR instead of being analysed from almost nothing." },
+      ],
+    },
+    {
+      kind: "build",
+      label: "Engineering",
+      title: "A pipeline, not a prompt",
+      body: "The frontend is built with Next.js, React and Tailwind CSS. It talks to a FastAPI backend that stores contracts in Supabase Storage and analysis data in MongoDB. Instead of sending the whole contract in one large prompt, the backend runs a seven-stage pipeline and validates the AI's output along the way.",
+      points: [
+        { title: "Structured AI output", text: "Each section's response must match a Pydantic schema. Invalid or cut-off responses are retried, up to three attempts per section." },
+        { title: "Provider fallback", text: "If the main AI model is overloaded or rate limited, the request moves to the next configured model, across Gemini and Groq." },
+        { title: "Conflicts across sections", text: "Splitting a long contract can separate two clauses that disagree. A dedicated stage compares quoted claims between sections to find them." },
+        { title: "Accounts and sessions", text: "Email or Google sign-in, short-lived access tokens, hashed refresh tokens and a page listing every signed-in device." },
+        { title: "Automated tests", text: "More than 300 backend tests cover areas such as quote verification, conflict merging, obligations and sign-in." },
+      ],
+      stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "FastAPI", "Pydantic", "MongoDB", "Supabase Storage", "Gemini", "PyMuPDF"],
+    },
+    {
+      kind: "outcomes",
+      label: "What changes",
+      title: "Start the review at the risky parts",
+      beforeLabel: "Before",
+      afterLabel: "With LexitaAI",
+      rows: [
+        { before: "Reading every page to find the risky clauses", after: "Risks listed by score, each with its source clause" },
+        { before: "Comparing distant clauses from memory", after: "Contradictions set out together with their quotes" },
+        { before: "Taking an AI summary on trust", after: "Every quote checked and labelled" },
+        { before: "Deadlines left inside the document", after: "Due dates from every contract in one list" },
+      ],
+    },
+  ],
+  closing: { kicker: "Building something similar?", title: "Let's make AI you can check" },
+  disclaimer: "LexitaAI supports contract review. It does not provide legal advice or replace a qualified lawyer.",
 };
 
 // ================================================================== Barista
@@ -589,6 +723,7 @@ const pdfSwami: CaseStudy = {
 
 export const caseStudies: Record<string, CaseStudy> = {
   hirelane,
+  "lexita-ai": lexitaAi,
   barista,
   "bing-chun": bingChun,
   "pdf-swami": pdfSwami,

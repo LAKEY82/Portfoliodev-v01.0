@@ -292,3 +292,33 @@ html.has-cursor textarea {
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Solutions carousel (SolutionsCarousel.tsx)                          */
+/* ------------------------------------------------------------------ */
+.solutions {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.solutions-track {
+  display: flex;
+  width: max-content;
+  animation: solutions-slide 70s linear infinite;
+}
+.solutions:hover .solutions-track { animation-play-state: paused; }
+.solutions-list {
+  display: flex;
+  flex-shrink: 0;
+  font-size: clamp(1.5rem, 2.8vw, 2.75rem);
+  line-height: 1.1;
+}
+@keyframes solutions-slide {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solutions { -webkit-mask-image: none; mask-image: none; }
+  .solutions-track { width: auto; animation: none; }
+  .solutions-list { flex: 1 1 100%; flex-wrap: wrap; justify-content: center; row-gap: 0.5em; }
+  .solutions-list[aria-hidden] { display: none; }
+}

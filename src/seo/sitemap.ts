@@ -21,6 +21,7 @@ export const sitemapEntries: SitemapEntry[] = [
   // Home page (its sections are anchors on this URL, not separate routes) and case studies.
   { path: "/" },
   { path: "/work/hirelane" },
+  { path: "/work/lexita-ai" },
   { path: "/work/barista" },
   { path: "/work/bing-chun" },
   { path: "/work/pdf-swami" },

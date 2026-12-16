@@ -4,6 +4,8 @@
 // Showcase thumbnails (sources: src/assets/Images/thumbnails/*.png)
 import hirelane from "@/assets/Images/web/hirelane.webp";
 import hirelaneSmall from "@/assets/Images/web/hirelane-800.webp";
+import lexita from "@/assets/Images/web/lexita-showcase.webp";
+import lexitaSmall from "@/assets/Images/web/lexita-showcase-800.webp";
 import barista from "@/assets/Images/web/barista-showcase.webp";
 import baristaSmall from "@/assets/Images/web/barista-showcase-800.webp";
 import bingChun from "@/assets/Images/web/bing-chun-showcase.webp";
@@ -24,6 +26,7 @@ import wisepath from "@/assets/Images/web/wisepath.webp";
 import wisepathSmall from "@/assets/Images/web/wisepath-800.webp";
 import wisepathMobile from "@/assets/Images/web/wisepath-mobile.webp";
 import wisepathMobileSmall from "@/assets/Images/web/wisepath-mobile-800.webp";
+import { projectLogos, type ProjectLogo } from "@/data/project-logos";
 import portrait from "@/assets/Images/web/portrait.webp";
 
 export const profile = {
@@ -95,6 +98,23 @@ export const skillCategories = [
 /** Words used by the moving-typography marquee. */
 export const marqueeTech = ["React", "Next.js", "React Native", "TypeScript", "Node.js", "Supabase", "Framer"];
 
+/** Product types shown in the moving strip above "Selected work". */
+export const solutions = [
+  "E-commerce Platforms",
+  "Mobile Applications",
+  "SaaS Platforms",
+  "LMS Systems",
+  "Business Websites",
+  "Landing Pages",
+  "ERP Systems",
+  "CRM Systems",
+  "POS Systems",
+  "AI-Powered Applications",
+  "Admin Dashboards",
+  "Booking Systems",
+  "Business Automation Systems",
+];
+
 export type ProjectImage = {
   src: string;
   /** Responsive candidates so small screens download the 800px file. */
@@ -119,6 +139,8 @@ export type Project = {
   category: string;
   description: string;
   image: ProjectImage;
+  /** Outline logo for the desktop card. Omit when the project has no logo. */
+  logo?: ProjectLogo;
   tags: string[];
   /** Omit when the project has no public link. */
   link?: string;
@@ -131,6 +153,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "HireLane",
+    logo: projectLogos.hirelane,
     category: "AI Web Application",
     description:
       "An AI recruitment tool that turns a hiring inbox into a shortlist. It reads applications straight from Gmail or a company mailbox, uses AI to pull out each candidate's skills and experience, sorts every CV, and sends kind, personal rejection emails in one click.",
@@ -145,7 +168,23 @@ export const projects: Project[] = [
     caseStudy: "/work/hirelane",
   },
   {
+    title: "LexitaAI",
+    logo: projectLogos.lexita,
+    category: "AI Web Application",
+    description:
+      "An AI contract analysis platform that turns a long agreement into a clear report. It scores risks, finds clauses that contradict each other, tracks obligations and deadlines, and checks every quote against the original contract.",
+    image: shot(
+      lexita,
+      lexitaSmall,
+      "Lexita on a laptop: a contract report scoring overall risk as High, with 4 risks, 6 conflicting clauses and 97% of quotes verified, open on an intellectual property ownership conflict",
+    ),
+    tags: ["Next.js", "FastAPI", "MongoDB", "AI"],
+    caseStudy: "/work/lexita-ai",
+    // Not deployed yet. Add `link` here and `live` in case-studies.ts once there is a public URL.
+  },
+  {
     title: "Barista Website Redesign",
+    logo: projectLogos.barista,
     category: "Web Application",
     description: "A website redesign for the Sri Lankan brand Barista website developed using Framer.",
     image: shot(barista, baristaSmall, "Barista redesign on a laptop: an orange hero with the Barista wordmark repeated behind an iced caramel drink, built in Framer"),
@@ -155,6 +194,7 @@ export const projects: Project[] = [
   },
   {
     title: "Bing Chun Website Redesign",
+    logo: projectLogos.bingChun,
     category: "Web Application",
     description: "A website developed using Framer as a redesign for the current website of the brand Bing Chun.",
     image: shot(bingChun, bingChunSmall, "Bing Chun redesign on a laptop with the headline “Freshly shaken bubble tea & cream”, beside a signature teas menu page"),
@@ -164,6 +204,7 @@ export const projects: Project[] = [
   },
   {
     title: "PDF-Swami",
+    logo: projectLogos.pdfSwami,
     category: "Web Application",
     description:
       "A modern PDF editor with a sleek interface, built using React, TypeScript, and Tailwind CSS. It offers features like text editing, annotations, and form filling, all powered by a custom PDF rendering engine for smooth performance.",
@@ -174,6 +215,7 @@ export const projects: Project[] = [
   },
   {
     title: "LifeLk",
+    logo: projectLogos.lifeLk,
     category: "Web Application",
     description:
       "A modern web dashboard built for Sri Lankans to access daily essential information in one place. View weather, fuel updates, exchange rates, holidays, news, and other useful live data through public APIs.",
@@ -199,6 +241,7 @@ export const projects: Project[] = [
   },
   {
     title: "Hotzy Sauce Redesign",
+    logo: projectLogos.hotzy,
     category: "Web Application",
     description: "A fan made, SEO-optimized headless product website for the local hot sauce brand.",
     image: shot(hotzy, hotzySmall, "Hotzy hot sauce website on a laptop with the headline “Pure taste. Pure Promise.” beside a Snake Bite sauce bottle"),
@@ -214,6 +257,7 @@ export const projects: Project[] = [
   },
   {
     title: "Wisepath Web Application",
+    logo: projectLogos.wisepath,
     category: "Web Application",
     description:
       "A web application for an online learning platform, featuring interactive courses, progress tracking, and a modern UI. Built with React, TypeScript, and Tailwind CSS.",
@@ -223,6 +267,7 @@ export const projects: Project[] = [
   },
   {
     title: "Wisepath Mobile Application",
+    logo: projectLogos.wisepath,
     category: "Mobile Application",
     description: "The mobile application for Wisepath institute.",
     image: shot(wisepathMobile, wisepathMobileSmall, "Two phones showing the Wisepath Education mobile app: the splash screen and the phone-number sign-up screen", 1070, 587),

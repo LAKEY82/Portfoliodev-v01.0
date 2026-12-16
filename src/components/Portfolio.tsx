@@ -12,6 +12,7 @@ import { Marquee } from "@/components/motion/Marquee";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
+import { SolutionsCarousel } from "@/components/sections/SolutionsCarousel";
 import { ProjectSection } from "@/components/sections/ProjectSection";
 import { Experience } from "@/components/sections/Experience";
 import { Contact } from "@/components/sections/Contact";
@@ -53,6 +54,7 @@ export default function Portfolio() {
           <Marquee items={marqueeTech} duration={40} className="border-y border-line py-5 md:py-7" />
           <About />
           <Skills />
+          <SolutionsCarousel />
           <ProjectSection />
           <Experience />
           <Contact />

@@ -243,16 +243,18 @@ function ScreensBlock({ b, index }: { b: Extract<CaseBlock, { kind: "screens" }>
       <RevealText as="h2" className={bigTitle}>
         {b.title}
       </RevealText>
-      <div className={"grid items-end gap-6 " + (b.phone ? "md:grid-cols-12" : "")}>
-        <figure className={b.phone ? "md:col-span-9" : ""}>
-          <Shot img={b.wide} kind="wide" sizes={b.phone ? "(min-width: 768px) 70vw, 100vw" : "94vw"} />
-        </figure>
-        {b.phone && (
-          <figure className="mx-auto w-[60%] max-w-[17rem] md:col-span-3 md:w-full">
-            <Shot img={b.phone} kind="phone" sizes="(min-width: 768px) 22vw, 60vw" />
+      {b.wide && (
+        <div className={"grid items-end gap-6 " + (b.phone ? "md:grid-cols-12" : "")}>
+          <figure className={b.phone ? "md:col-span-9" : ""}>
+            <Shot img={b.wide} kind="wide" sizes={b.phone ? "(min-width: 768px) 70vw, 100vw" : "94vw"} />
           </figure>
-        )}
-      </div>
+          {b.phone && (
+            <figure className="mx-auto w-[60%] max-w-[17rem] md:col-span-3 md:w-full">
+              <Shot img={b.phone} kind="phone" sizes="(min-width: 768px) 22vw, 60vw" />
+            </figure>
+          )}
+        </div>
+      )}
       {b.caption && (
         <Reveal as="p" className="type-meta mt-6 max-w-[60ch] leading-relaxed text-muted" y={12}>
           {b.caption}
@@ -441,12 +443,14 @@ export default function CaseStudyPage({ study: cs }: { study: CaseStudy }) {
             <div className="md:col-span-6 md:col-start-7">
               <p className="mb-10 text-lead font-[350] text-muted">{cs.intro}</p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Magnetic strength={0.2}>
-                  <Button href={cs.live.url} {...external} variant="solid" className="px-7">
-                    {cs.live.label}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </Button>
-                </Magnetic>
+                {cs.live && (
+                  <Magnetic strength={0.2}>
+                    <Button href={cs.live.url} {...external} variant="solid" className="px-7">
+                      {cs.live.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </Button>
+                  </Magnetic>
+                )}
                 <a href="#story" className="draw-line pb-0.5 text-sm font-medium">
                   Read the case study
                 </a>
@@ -494,12 +498,14 @@ export default function CaseStudyPage({ study: cs }: { study: CaseStudy }) {
               {cs.closing.title}
             </RevealText>
             <div className="relative flex flex-wrap items-center gap-x-8 gap-y-5">
-              <Magnetic strength={0.2}>
-                <Button href={cs.live.url} {...external} variant="solid" className="px-8 py-4 text-base">
-                  {cs.live.label}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </Button>
-              </Magnetic>
+              {cs.live && (
+                <Magnetic strength={0.2}>
+                  <Button href={cs.live.url} {...external} variant="solid" className="px-8 py-4 text-base">
+                    {cs.live.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </Button>
+                </Magnetic>
+              )}
               <a href="/#contact" className="draw-line pb-0.5 text-sm font-medium">
                 Have a project in mind? Let&rsquo;s talk
               </a>
